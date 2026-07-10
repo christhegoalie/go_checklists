@@ -15,13 +15,7 @@ type Config struct {
 	Database string
 }
 
-var theDB *DB
-
 func NewDB(config Config) *DB {
-	if theDB != nil {
-		return theDB
-	}
-
 	d, err := sql.Open("sqlite", config.Database)
 	if err != nil {
 		log.Fatal("Open connection failed:", err)
@@ -35,12 +29,10 @@ func NewDB(config Config) *DB {
 	d.SetMaxOpenConns(1)
 	d.SetMaxIdleConns(1)
 
-	theDB = &DB{
+	return &DB{
 		config: config,
 		conn:   d,
 	}
-
-	return theDB
 }
 
 func (d *DB) Close() {

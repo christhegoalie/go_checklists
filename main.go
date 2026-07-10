@@ -13,12 +13,4 @@ func main() {
 
 	fmt.Println("List check, should be Test1, Test2")
 	db.GetLists()
-	db.DeleteList("Test2")
-
-	fmt.Println("List check, should be Test1")
-	db.GetLists()
-	db.DeleteList("Test1")
-
-	fmt.Println("List check, should be empty")
-	db.GetLists()
 }
