@@ -2,6 +2,7 @@ package db
 
 import (
 	"database/sql"
+	"errors"
 	"fmt"
 	"time"
 
@@ -82,6 +83,12 @@ func ListFromQueryRows(d *DB, rows *sql.Rows, err error) (dto.List, error) {
 	}
 
 	defer rows.Close()
+	if !rows.Next() {
+		return list, errors.New("no response")
+	} else if err := rows.Err(); err != nil {
+		return list, err
+	}
+
 	err = rows.Scan(&list.ID, &list.Name)
 	if err != nil {
 		return list, err

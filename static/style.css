@@ -1,0 +1,43 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+
+.sidebar {
+    width: 250px;
+    padding: 20px;
+    border-right: 1px solid #ccc;
+}
+
+
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+
+.items li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+}
+
+
+button {
+    cursor: pointer;
+}

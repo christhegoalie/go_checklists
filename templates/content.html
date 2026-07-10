@@ -1,0 +1,85 @@
+{{define "content.html"}}
+
+{{if .CurrentList}}
+
+<h1>
+    {{.CurrentList.Name}}
+</h1>
+
+
+<ul class="items">
+
+{{range .CurrentList.Items}}
+
+<li>
+
+<form action="/items/check" method="post">
+
+<input type="hidden"
+       name="id"
+       value="{{.ID}}">
+
+
+<input type="checkbox"
+       name="checked"
+       value="true"
+       {{if .Checked}}checked{{end}}
+       onchange="this.form.submit()">
+
+
+{{.Title}}
+
+</form>
+
+
+<form action="/items/delete" method="post">
+
+<input type="hidden"
+       name="id"
+       value="{{.ID}}">
+
+<input type="hidden"
+       name="list_id"
+       value="{{.ListID}}">
+
+<button>
+X
+</button>
+
+</form>
+
+
+</li>
+
+{{end}}
+
+</ul>
+
+
+<form action="/items/create" method="post">
+
+<input type="hidden"
+       name="list_id"
+       value="{{.CurrentList.ID}}">
+
+
+<input name="title"
+       placeholder="New item">
+
+
+<button>
+Add
+</button>
+
+</form>
+
+
+{{else}}
+
+<h1>
+    Select a list
+</h1>
+
+{{end}}
+
+{{end}}

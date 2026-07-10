@@ -1,0 +1,39 @@
+{{define "sidebar.html"}}
+
+<h2>Lists</h2>
+
+<ul class="lists">
+
+{{range .Lists}}
+
+<li>
+    <a href="/list?id={{.ID}}">
+        {{.Name}}
+    </a>
+</li>
+
+{{else}}
+
+<li>
+    No lists yet
+</li>
+
+{{end}}
+
+</ul>
+
+
+<form action="/lists/create" method="post">
+
+    <input 
+        name="name"
+        placeholder="New list">
+
+    <button>
+        Add List
+    </button>
+
+</form>
+
+
+{{end}}

@@ -1,16 +1,16 @@
 package main
 
 import (
-	"fmt"
-
 	"github.com/christhegoalie/go_checklists/db"
+	"github.com/christhegoalie/go_checklists/web"
 )
 
 func main() {
-	db := db.Sample()
-	db.AddList("Test1")
-	db.AddList("Test2")
+	database := db.Sample()
+	server := web.NewServer(database)
 
-	fmt.Println("List check, should be Test1, Test2")
-	db.GetLists()
+	if err := server.Start(":8080"); err != nil {
+		panic(err)
+	}
+
 }
