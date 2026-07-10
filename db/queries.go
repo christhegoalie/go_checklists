@@ -2,7 +2,6 @@ package db
 
 import (
 	"database/sql"
-	"errors"
 	"fmt"
 	"time"
 
@@ -65,34 +64,18 @@ func (d *DB) GetLists() ([]dto.List, error) {
 	return lists, rows.Err()
 }
 
-func (d *DB) ListByName(name string) (dto.List, error) {
-	rows, err := d.conn.Query("SELECT id, name FROM lists WHERE name = ?", name)
-	return ListFromQueryRows(d, rows, err)
-}
-
 func (d *DB) ListById(id int) (dto.List, error) {
-	rows, err := d.conn.Query("SELECT id, name FROM lists WHERE id = ?", id)
-
-	return ListFromQueryRows(d, rows, err)
+	row := d.conn.QueryRow("SELECT id, name FROM lists WHERE id = ?", id)
+	return ListFromQueryRow(d, row)
 }
 
-func ListFromQueryRows(d *DB, rows *sql.Rows, err error) (dto.List, error) {
+func ListFromQueryRow(d *DB, row *sql.Row) (dto.List, error) {
 	var list dto.List
+	err := row.Scan(&list.ID, &list.Name)
 	if err != nil {
 		return list, err
 	}
 
-	defer rows.Close()
-	if !rows.Next() {
-		return list, errors.New("no response")
-	} else if err := rows.Err(); err != nil {
-		return list, err
-	}
-
-	err = rows.Scan(&list.ID, &list.Name)
-	if err != nil {
-		return list, err
-	}
 	list.Items, err = d.ItemsByListId(list.ID)
 	return list, err
 }
@@ -211,4 +194,22 @@ func (d *DB) UpdateItemTitle(id int, title string) error {
 
 func (d *DB) RenameList(id int, name string) error {
 	return d.QueryWithExpectedRows("RenameList", 1, "UPDATE lists SET name = ?, updated_at = ? WHERE id = ?", name, time.Now(), id)
+}
+
+func (d *DB) WriteList(list dto.List) error {
+	err := d.AddList(list.Name)
+	if err != nil {
+		return err
+	}
+	listid, err := d.QueryInt("SELECT id FROM lists WHERE name = ? ORDER BY updated_at DESC", list.Name)
+	if err != nil {
+		return err
+	}
+	for _, item := range list.Items {
+		err = d.AddItemToList(item.Title, len(list.Items)+1, listid)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }

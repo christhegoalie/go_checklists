@@ -26,7 +26,7 @@ func NewDB(config Config) *DB {
 	}
 
 	// SQLite doesn't benefit from lots of concurrent connections.
-	d.SetMaxOpenConns(1)
+	d.SetMaxOpenConns(5)
 	d.SetMaxIdleConns(1)
 
 	return &DB{
@@ -37,6 +37,10 @@ func NewDB(config Config) *DB {
 
 func (d *DB) Close() {
 	d.conn.Close()
+}
+
+func (d *DB) QueryRow(query string, args ...any) *sql.Row {
+	return d.conn.QueryRow(query, args...)
 }
 
 func (d *DB) Query(query string, args ...any) (*sql.Rows, error) {
