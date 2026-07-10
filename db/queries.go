@@ -107,7 +107,24 @@ func (d *DB) AddList(name string) error {
 }
 
 func (d *DB) DeleteList(id int) error {
-	return d.QueryWithExpectedRows("DeleteList", 1, "DELETE FROM lists WHERE id = ?", id)
+	t, err := d.Begin()
+	if err != nil {
+		return err
+	}
+
+	defer func() {
+		if err != nil {
+			t.Rollback()
+		} else {
+			err = t.Commit()
+		}
+	}()
+
+	err = QueryWithExpectedRows(t, "DeleteList", 1, "DELETE FROM items WHERE listid = ?", id)
+	if err != nil {
+		return err
+	}
+	return QueryWithExpectedRows(t, "DeleteList", 1, "DELETE FROM lists WHERE id = ?", id)
 }
 
 func (d *DB) AddItemToList(title string, order int, listId int) (err error) {

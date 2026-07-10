@@ -2,83 +2,72 @@
 
 {{if .CurrentList}}
 
-<h1>
-    {{.CurrentList.Name}}
-</h1>
+<h1>{{.CurrentList.Name}}</h1>
 
-
-<ul class="items">
+<div class="checklist">
 
 {{range .CurrentList.Items}}
 
-<li>
+<div class="item {{if .Checked}}checked{{end}}">
 
-<form action="/items/check" method="post">
+    <form action="/items/check" method="post">
 
-<input type="hidden"
-       name="id"
-       value="{{.ID}}">
+        <input type="hidden"
+               name="id"
+               value="{{.ID}}">
 
+        <input type="checkbox"
+               name="checked"
+               value="true"
+               {{if .Checked}}checked{{end}}
+               onchange="this.form.submit()">
 
-<input type="checkbox"
-       name="checked"
-       value="true"
-       {{if .Checked}}checked{{end}}
-       onchange="this.form.submit()">
+    </form>
 
+    <div class="title">
+        {{.Title}}
+    </div>
 
-{{.Title}}
+    <form action="/items/delete" method="post" onsubmit="return confirm('Delete this item?');">
 
-</form>
+        <input type="hidden"
+               name="id"
+               value="{{.ID}}">
 
+        <input type="hidden"
+               name="list_id"
+               value="{{.ListID}}">
 
-<form action="/items/delete" method="post">
+        <button class="delete" title="Delete item">
+            🗑
+        </button>
 
-<input type="hidden"
-       name="id"
-       value="{{.ID}}">
+    </form>
 
-<input type="hidden"
-       name="list_id"
-       value="{{.ListID}}">
-
-<button>
-X
-</button>
-
-</form>
-
-
-</li>
+</div>
 
 {{end}}
 
-</ul>
+</div>
 
+<form class="add-item" action="/items/create" method="post">
 
-<form action="/items/create" method="post">
+    <input type="hidden"
+           name="list_id"
+           value="{{.CurrentList.ID}}">
 
-<input type="hidden"
-       name="list_id"
-       value="{{.CurrentList.ID}}">
+    <input
+        type="text"
+        name="title"
+        placeholder="New checklist item">
 
-
-<input name="title"
-       placeholder="New item">
-
-
-<button>
-Add
-</button>
+    <button>Add</button>
 
 </form>
 
-
 {{else}}
 
-<h1>
-    Select a list
-</h1>
+<h1>Select a checklist</h1>
 
 {{end}}
 

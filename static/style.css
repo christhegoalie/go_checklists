@@ -1,43 +1,254 @@
-html, body {
+html,
+body {
     height: 100%;
     margin: 0;
-    font-family: sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ececec;
 }
 
+/* Whole application */
 
 .app {
     display: flex;
     height: 100vh;
 }
 
+/* Sidebar */
 
 .sidebar {
-    width: 250px;
-    padding: 20px;
-    border-right: 1px solid #ccc;
+    width: 240px;
+    background: #f7f7f7;
+    border-right: 1px solid #d0d0d0;
+
+    display: flex;
+    flex-direction: column;
 }
 
+.sidebar h2 {
+    margin: 0;
+    padding: 16px;
+    border-bottom: 1px solid #d0d0d0;
+    font-size: 1.1rem;
+}
+
+.lists {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lists a {
+    display: block;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: #333;
+}
+
+.lists a:hover {
+    background: #e7eefc;
+}
+
+.lists .active a {
+    background: #d6e4ff;
+    font-weight: bold;
+}
+
+.sidebar form {
+    padding: 12px;
+    border-top: 1px solid #d0d0d0;
+}
+
+.sidebar input[type=text] {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+}
+
+/* Main content */
 
 .content {
     flex: 1;
+    overflow-y: auto;
     padding: 30px;
 }
 
-
-ul {
-    list-style: none;
-    padding: 0;
+.main {
+    max-width: 900px;
 }
 
+.main h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
 
-.items li {
-    display: flex;
+/* Checklist */
+
+.checklist {
+    border: 1px solid #d0d0d0;
+    background: white;
+}
+
+.item {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
     align-items: center;
+
     gap: 10px;
-    padding: 8px;
+
+    padding: 2px 2px;
+
+    border-bottom: 1px solid #e5e5e5;
 }
 
+.item:last-child {
+    border-bottom: none;
+}
+
+.item:nth-child(even) {
+    background: #fafafa;
+}
+
+.item.checked {
+    color: #888;
+}
+
+.item.checked .title {
+    text-decoration: line-through;
+}
+
+.title {
+    overflow-wrap: anywhere;
+}
+
+/* Buttons */
 
 button {
     cursor: pointer;
+}
+
+.delete {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 18px;
+    padding: 4px 8px;
+}
+
+.delete:hover {
+    color: #c62828;
+}
+
+/* Forms */
+
+input[type=text] {
+    font-size: 1rem;
+    padding: 6px;
+}
+
+input[type=checkbox] {
+    transform: scale(1.15);
+}
+
+.add-item {
+    margin-top: 20px;
+}
+
+.add-item input[type=text] {
+    width: 300px;
+}
+
+.add-item button {
+    margin-left: 8px;
+}
+
+.lists li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lists li a {
+    flex: 1;
+}
+
+.lists li form {
+    margin: 0;
+}
+
+.lists .delete {
+    opacity: .35;
+    transition: opacity .15s ease;
+}
+
+.lists li:hover .delete {
+    opacity: 1;
+}
+
+.sidebar form {
+    padding: 12px;
+    border-top: 1px solid #d0d0d0;
+}
+
+.sidebar input[type=text],
+.sidebar input[name=name] {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 6px 8px;
+    margin-bottom: 8px;
+
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.sidebar button {
+    width: 100%;
+
+    padding: 8px;
+
+    border: 1px solid #3d7cff;
+    border-radius: 4px;
+
+    background: #3d7cff;
+    color: white;
+
+    font-size: 0.95rem;
+}
+
+.sidebar button:hover {
+    background: #2f69e6;
+}
+
+.add-item {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.add-item input[type=text] {
+    flex: 1;
+
+    padding: 8px 10px;
+
+    border: 1px solid #ccc;
+    border-radius: 4px;
+
+    font-size: 1rem;
+}
+
+.add-item button {
+    padding: 8px 18px;
+
+    border: 1px solid #3d7cff;
+    border-radius: 4px;
+
+    background: #3d7cff;
+    color: white;
+
+    white-space: nowrap;
+}
+
+.add-item button:hover {
+    background: #2f69e6;
 }
