@@ -49,9 +49,7 @@ func (s *Server) renderIndex(w http.ResponseWriter, listID *int) {
 		page.CurrentList = &list
 	}
 
-	if err = s.templates.ExecuteTemplate(w, "index.html", page); err != nil {
-		http.Error(w, err.Error(), 500)
-	}
+	s.templates.ExecuteTemplate(w, "index.html", page)
 }
 
 func (s *Server) createList(

@@ -145,15 +145,12 @@ func (d *DB) AddItemToList(title string, order int, listId int) (err error) {
 	if err != nil {
 		return err
 	}
+
+	if order < 0 || order > maxOrder {
+		order = maxOrder + 1
+	}
 	if order < 0 {
 		order = 0
-	}
-	if order > maxOrder {
-		if maxOrder <= 0 {
-			order = 0
-		} else {
-			order = maxOrder
-		}
 	}
 
 	now := time.Now()
